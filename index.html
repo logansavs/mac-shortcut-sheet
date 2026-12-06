@@ -196,7 +196,7 @@ code { font-family: var(--font); }
     <section class="hero">
       <div>
         <h1>Mac Shortcut<br>Sheet</h1>
-        <p class="lede">Every hotkey, gesture and alias configured on this Mac, read from each app's settings on Nov 29, 2026. Marked rows clash with or override something else.</p>
+        <p class="lede">Every hotkey, gesture and alias configured on this Mac, read from each app's settings on Dec 6, 2026. Marked rows clash with or override something else.</p>
       </div>
       <div class="stats" id="stats"></div>
     </section>
@@ -234,6 +234,7 @@ code { font-family: var(--font); }
     <footer>
       <div>Where this came from</div>
       <ul>
+        <li><b>Changes made Dec 6</b>: BetterTouchTool's Empty Trash went back from ⌥⎋ to ⌥⌫, Mac Mouse Fix gained hold actions on buttons 4 (⌃Tab) and 5 (⌘Tab), and Monologue's Record a note hotkey (⇧⌘0) was removed. Two empty Logitech keyboard entries in BetterTouchTool's trash and two newly enabled Obsidian plugins (Flash Source, Go to File Switcher) have no hotkeys, so nothing was added for them.</li>
         <li><b>Changes made Nov 29</b>: Droppy's clipboard and Clean link shortcuts were removed, BetterTouchTool's Empty Trash moved from ⌥⌫ to ⌥⎋ and its brightness toggle from ⌃⌥B to ⌥⌘↓. Leftover Karabiner and Superkey settings were cleared the same day, and the dead Soulver 3 hotkey was dropped from this sheet.</li>
         <li><b>Updates</b>: checked every Sunday by a scheduled task that rescans these settings and republishes this page when something changes. Raycast and the apps listed as unreadable are checked by hand.</li>
         <li><b>Rectangle Pro</b>, <b>Droppy</b>, <b>Flow</b>, <b>Thaw</b> (no shortcuts set), <b>Itsycal</b>, <b>SoundSource</b>, <b>CleanShot X</b>, <b>Monologue</b>: their preference files, current as of today.</li>
@@ -321,7 +322,7 @@ const DATA = [
   // BetterTouchTool
   { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥B", action: "Share to BasicClips", note: "Script comments say ⇧⌘B, but the live trigger is ⌥B" },
   { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⌘↓", action: "Toggle display brightness 0% ↔ 100%", note: "Changed from ⌃⌥B" },
-  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⎋", action: "Empty Trash", note: "Moved from ⌥⌫ so delete-previous-word works again" },
+  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⌫", action: "Empty Trash", flag: "warn", note: "Changed from ⌥⎋; blocks delete-previous-word in every app" },
   { app: "BetterTouchTool", group: "Keyboard", scope: "app", where: "Excel", keys: "`", action: "Types +", note: "Soulver-style math entry" },
   { app: "BetterTouchTool", group: "Keyboard", scope: "app", where: "Soulver", keys: "⌘`", action: "Types 13%", note: "Ontario HST" },
   { app: "BetterTouchTool", group: "Trackpad", scope: "mouse", gesture: "3-finger click", action: "Mission Control" },
@@ -352,13 +353,14 @@ const DATA = [
   // Menu bar & utilities
   { app: "Menu bar utilities", where: "Itsycal", scope: "global", keys: "⌃I", action: "Open calendar" },
   { app: "Menu bar utilities", where: "SoundSource", scope: "global", keys: H + "9", action: "Bring SoundSource forward" },
-  { app: "Menu bar utilities", where: "Monologue", scope: "global", keys: "⇧⌘0", action: "Record a note" },
   // Mac Mouse Fix
   { app: "Mac Mouse Fix", scope: "mouse", gesture: "Middle click", action: "Sends ⌘R" },
   { app: "Mac Mouse Fix", scope: "mouse", gesture: "Button 4 click", action: "Swipe right (forward)" },
   { app: "Mac Mouse Fix", scope: "mouse", gesture: "Button 4 double-click", action: "Sends ⇧⌘] (next tab)" },
+  { app: "Mac Mouse Fix", scope: "mouse", gesture: "Button 4 hold", action: "Sends ⌃Tab (next tab)", note: "New" },
   { app: "Mac Mouse Fix", scope: "mouse", gesture: "Button 5 click", action: "Swipe left (back)" },
   { app: "Mac Mouse Fix", scope: "mouse", gesture: "Button 5 double-click", action: "Sends ⇧⌘[ (previous tab)" },
+  { app: "Mac Mouse Fix", scope: "mouse", gesture: "Button 5 hold", action: "Sends ⌘Tab (app switcher)", note: "New" },
 
   // macOS
   { app: "macOS", group: "Custom menu shortcuts", scope: "global", keys: "⌥⇧⌘V", action: "Paste and Match Style", note: "Every app" },
@@ -436,6 +438,7 @@ const FAMILY_OWNERS = [
 
 // Fixes and ideas. {freeHyper} is filled in with the ✦ keys nothing uses.
 const SUGGESTIONS = [
+  { kind: "fix", keys: "⌥⌫", title: "Empty Trash is back on ⌥⌫", body: "BetterTouchTool's <strong>Empty Trash</strong> moved back to ⌥⌫, so pressing it to delete the previous word empties the Trash instead, in every app. Put it back on ⌥⎋ or a deliberate chord like ⌃⌥⌘⌫." },
   { kind: "fix", keys: "⌘R", title: "Middle-click reloads Obsidian", body: "Mac Mouse Fix sends <strong>⌘R</strong> on a middle click. That refreshes web pages, but in Obsidian ⌘R is <strong>Reload app</strong>. Exclude Obsidian in Mac Mouse Fix or pick a different action." },
   { kind: "fix", keys: "⌃⌥→", title: "Clear Raycast's old window keys", body: "Raycast's Window Management commands are off but still hold ⌃⌥→, ⌃⌥↑, ⌃⌥U, ⌃⌥I and ⌃⌥⌘←/→, which overlap Rectangle Pro. Clear them in Raycast Settings › Window Management so turning one on never steals a Rectangle key." },
   { kind: "fix", keys: "⌥W", title: "⌥W quits every other app", body: "Raycast's <strong>Quit All Apps Except Frontmost</strong> sits one key away from ⌘W. A deliberate chord like ⌃⌥⌘W (free) is harder to hit by accident." },
@@ -448,7 +451,7 @@ const LANES = [
   { keys: H, who: "Raycast (Right Option)", what: "⌃⌥⇧⌘ — 20 app launchers, snippets, quicklinks; also SoundSource" },
   { keys: "⌃⌥", who: "Rectangle Pro", what: "Window snapping and layouts" },
   { keys: "⌃⌥⌘", who: "Flow", what: "Focus timer controls" },
-  { keys: "⌥ + letter", who: "Raycast, Droppy, BTT", what: "Quick tools: paste, color, kill, snippet, eject, OCR, share, empty Trash (⌥⎋)" },
+  { keys: "⌥ + letter", who: "Raycast, Droppy, BTT", what: "Quick tools: paste, color, kill, snippet, eject, OCR, share, empty Trash (⌥⌫)" },
   { keys: "⇧⌘ 1–5", who: "CleanShot X", what: "Every capture mode" },
   { keys: "⌃Space", who: "Raycast", what: "Clipboard History (macOS input switching is off)" },
 ];
