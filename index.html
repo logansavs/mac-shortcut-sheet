@@ -33,7 +33,7 @@
     <section class="hero">
       <div>
         <h1>Mac Shortcut<br>Sheet</h1>
-        <p class="lede">Every hotkey, gesture and alias configured on this Mac, read from each app's settings on Dec 20, 2026. Marked rows clash with or override something else.</p>
+        <p class="lede">Every hotkey, gesture and alias configured on this Mac, read from each app's settings on Dec 27, 2026. Marked rows clash with or override something else.</p>
       </div>
       <div class="stats" id="stats"></div>
     </section>
@@ -71,6 +71,7 @@
     <footer>
       <div>Where this came from</div>
       <ul>
+        <li><b>Changes made Dec 27</b>: BetterTouchTool's single brightness toggle became two shortcuts, ⌥⌘↓ for 0% and ⌥⌘↑ for 100%, and its ⌥B Share to BasicClips trigger was deleted. Two corrections: the BetterTouchTool trigger described below as having no key is a working <b>double-tap ⌃</b> for Todoist Quick Add, and Mail Archive (⌘E) only works in Mail, so its override mark was removed.</li>
         <li><b>Changes made Dec 20</b>: Rectangle Pro gained a <b>Planning Mode</b> layout on ⌃⌥8. One of BetterTouchTool's empty Logitech entries became a trigger with no key set yet that would send ⌃⇧⌘T; it does nothing until a key is chosen, so it isn't listed. Obsidian gained a ⌥8 binding for Copilot's New agent chat, but the Copilot plugin isn't enabled, so it isn't listed either.</li>
         <li><b>Changes made Dec 13</b>: BetterTouchTool gained a <b>Mail Archive</b> preset that binds ⌘E to Mail's Message › Archive. It isn't limited to Mail, so it's marked as overriding ⌘E in every app. The stale clash mark on Things' Quick Entry (⌥T) was removed, since Obsidian moved off ⌥T.</li>
         <li><b>Changes made Dec 6</b>: BetterTouchTool's Empty Trash went back from ⌥⎋ to ⌥⌫, Mac Mouse Fix gained hold actions on buttons 4 (⌃Tab) and 5 (⌘Tab), and Monologue's Record a note hotkey (⇧⌘0) was removed. Two empty Logitech keyboard entries in BetterTouchTool's trash and two newly enabled Obsidian plugins (Flash Source, Go to File Switcher) have no hotkeys, so nothing was added for them.</li>
@@ -160,10 +161,11 @@ const DATA = [
   { app: "Raycast", group: "Hyper key", scope: "remap", gesture: "Right Option", action: "Acts as Hyper (⌃⌥⇧⌘)", note: "Raycast's Hyper Key, with Shift included" },
 
   // BetterTouchTool
-  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥B", action: "Share to BasicClips", note: "Script comments say ⇧⌘B, but the live trigger is ⌥B" },
-  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⌘↓", action: "Toggle display brightness 0% ↔ 100%", note: "Changed from ⌃⌥B" },
+  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⌘↓", action: "Display brightness 0%", note: "Was a 0% ↔ 100% toggle" },
+  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⌘↑", action: "Display brightness 100%", flag: "bad", note: "New; clashes with Droppy's Open shelf and Obsidian's Toggle tab bar" },
+  { app: "BetterTouchTool", group: "Keyboard", scope: "global", gesture: "Double-tap ⌃", action: "Todoist Quick Add", note: "Sends ⌃⇧⌘T" },
   { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌥⌫", action: "Empty Trash", flag: "warn", note: "Changed from ⌥⎋; blocks delete-previous-word in every app" },
-  { app: "BetterTouchTool", group: "Keyboard", scope: "global", keys: "⌘E", action: "Archive message (Mail › Message › Archive)", flag: "warn", note: "New; not limited to Mail, so it takes ⌘E in every app" },
+  { app: "BetterTouchTool", group: "Keyboard", scope: "app", where: "Mail", keys: "⌘E", action: "Archive message" },
   { app: "BetterTouchTool", group: "Keyboard", scope: "app", where: "Excel", keys: "`", action: "Types +", note: "Soulver-style math entry" },
   { app: "BetterTouchTool", group: "Keyboard", scope: "app", where: "Soulver", keys: "⌘`", action: "Types 13%", note: "Ontario HST" },
   { app: "BetterTouchTool", group: "Trackpad", scope: "mouse", gesture: "3-finger click", action: "Mission Control" },
@@ -173,7 +175,7 @@ const DATA = [
 
   // Droppy
   { app: "Droppy", scope: "global", keys: "⌥O", action: "Capture text (OCR)" },
-  { app: "Droppy", scope: "global", keys: "⌥⌘↑", action: "Open shelf" },
+  { app: "Droppy", scope: "global", keys: "⌥⌘↑", action: "Open shelf", flag: "bad", note: "Same keys as BetterTouchTool's brightness 100%" },
 
   // CleanShot X
   { app: "CleanShot X", scope: "global", keys: "⇧⌘1", action: "Capture text (OCR)" },
@@ -246,7 +248,7 @@ const DATA = [
   { app: "Obsidian", group: "Edit", scope: "app", keys: "⌘L", action: "Lint file" },
   { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⌥⌘←", action: "Toggle left sidebar" },
   { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⌥⌘→", action: "Toggle right sidebar" },
-  { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⌥⌘↑", action: "Toggle tab bar (Hider)" },
+  { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⌥⌘↑", action: "Toggle tab bar (Hider)", flag: "bad", note: "BetterTouchTool's brightness 100% takes these keys first" },
   { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⌘8", action: "Toggle source mode" },
   { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⌘/", action: "Backlinks in document" },
   { app: "Obsidian", group: "Layout & app", scope: "app", keys: "⇧⌘W", action: "Workspaces" },
@@ -259,6 +261,8 @@ const DATA = [
 ];
 
 const ALERTS = [
+  { level: "bad", keys: "⌥⌘↑", title: "Brightness 100% vs Open shelf", body: "<strong>BetterTouchTool</strong> now uses ⌥⌘↑ for full brightness, and this sheet lists the same keys for <strong>Droppy</strong>'s Open shelf. Droppy has no saved setting for it, so check in Droppy whether it's still on." },
+  { level: "bad", keys: "⌥⌘↑", title: "Brightness 100% vs Toggle tab bar", body: "<strong>BetterTouchTool</strong>'s global ⌥⌘↑ wins over <strong>Obsidian</strong>'s Toggle tab bar (Hider), so the Obsidian shortcut never fires." },
 ];
 
 // Each app's home modifier family. The page checks every global hotkey against it.
@@ -280,21 +284,19 @@ const FAMILY_OWNERS = [
 // Fixes and ideas. {freeHyper} is filled in with the ✦ keys nothing uses.
 const SUGGESTIONS = [
   { kind: "fix", keys: "⌥⌫", title: "Empty Trash is back on ⌥⌫", body: "BetterTouchTool's <strong>Empty Trash</strong> moved back to ⌥⌫, so pressing it to delete the previous word empties the Trash instead, in every app. Put it back on ⌥⎋ or a deliberate chord like ⌃⌥⌘⌫." },
-  { kind: "fix", keys: "⌘E", title: "Limit Mail Archive to Mail", body: "BetterTouchTool's new <strong>Mail Archive</strong> preset puts ⌘E on Mail's Message › Archive for every app, not just Mail. That takes ⌘E (Use Selection for Find, and Obsidian's reading-view toggle) away everywhere. Move the trigger into a Mail app group in BetterTouchTool." },
+  { kind: "fix", keys: "⌥⌘↑", title: "Give the tab bar toggle new keys", body: "Obsidian's <strong>Toggle tab bar</strong> can't fire while BetterTouchTool holds ⌥⌘↑ for brightness. Move it to ⌥⇧H in Obsidian Settings › Hotkeys, next to the other ⌥⇧ shortcuts." },
   { kind: "fix", keys: "⌘R", title: "Middle-click reloads Obsidian", body: "Mac Mouse Fix sends <strong>⌘R</strong> on a middle click. That refreshes web pages, but in Obsidian ⌘R is <strong>Reload app</strong>. Exclude Obsidian in Mac Mouse Fix or pick a different action." },
   { kind: "fix", keys: "⌃⌥→", title: "Clear Raycast's old window keys", body: "Raycast's Window Management commands are off but still hold ⌃⌥→, ⌃⌥↑, ⌃⌥U, ⌃⌥I and ⌃⌥⌘←/→, which overlap Rectangle Pro. Clear them in Raycast Settings › Window Management so turning one on never steals a Rectangle key." },
   { kind: "fix", keys: "⌥W", title: "⌥W quits every other app", body: "Raycast's <strong>Quit All Apps Except Frontmost</strong> sits one key away from ⌘W. A deliberate chord like ⌃⌥⌘W (free) is harder to hit by accident." },
   { kind: "fix", keys: "⌥O", title: "Two OCR shortcuts", body: "Droppy (<strong>⌥O</strong>) and CleanShot X (<strong>⇧⌘1</strong>) both capture text from the screen. Keeping one frees a key." },
   { kind: "idea", keys: "⌃I", title: "Open Itsycal from ✦", body: "Itsycal (⌃I) is the only app opener outside the ✦ launcher family. Free ✦ keys: {freeHyper}." },
-  { kind: "idea", keys: "⌃⇧⌘T", title: "Finish or delete the empty BTT trigger", body: "BetterTouchTool has a new trigger with no key or gesture set yet that would send <strong>⌃⇧⌘T</strong>. Give it a trigger or delete it so it doesn't sit there half-made." },
-  { kind: "idea", keys: "⌥B", title: "Tidy the BasicClips script", body: "The BetterTouchTool script behind ⌥B still says ⇧⌘B in its comments. Updating the comment keeps future edits from guessing wrong." },
 ];
 
 const LANES = [
   { keys: H, who: "Raycast (Right Option)", what: "⌃⌥⇧⌘ — 20 app launchers, snippets, quicklinks; also SoundSource" },
   { keys: "⌃⌥", who: "Rectangle Pro", what: "Window snapping and layouts" },
   { keys: "⌃⌥⌘", who: "Flow", what: "Focus timer controls" },
-  { keys: "⌥ + letter", who: "Raycast, Droppy, BTT", what: "Quick tools: paste, color, kill, snippet, eject, OCR, share, empty Trash (⌥⌫)" },
+  { keys: "⌥ + letter", who: "Raycast, Droppy, BTT", what: "Quick tools: paste, color, kill, snippet, eject, OCR, empty Trash (⌥⌫)" },
   { keys: "⇧⌘ 1–5", who: "CleanShot X", what: "Every capture mode" },
   { keys: "⌃Space", who: "Raycast", what: "Clipboard History (macOS input switching is off)" },
 ];
